@@ -1,0 +1,16 @@
+# One-off: copies the existing releases into this repo. Removed once done.
+name: Copy releases
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/publish-public.js release --all
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SRC_REPO: abodan09/signage-manager
+          PUBLIC_REPO: abodan09/signage-manager-pub
